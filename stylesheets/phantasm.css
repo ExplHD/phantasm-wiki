@@ -26,6 +26,10 @@ body { background: linear-gradient(to bottom right, #020617, #1e293b) fixed; }
 .md-container, .md-main { background: transparent; }
 .md-header, .md-tabs { background: rgb(15 23 42 / 0.8); backdrop-filter: blur(12px); }
 .md-header { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3); }
+/* backdrop-filter makes the header the box that fixed children size against, which cuts the full-screen search on phones and tablets down to the header */
+@media screen and (max-width: 59.984375em) {
+    [data-md-toggle="search"]:checked ~ .md-header { backdrop-filter: none; background: #0f172a; }
+}
 .md-footer, .md-footer-meta { backdrop-filter: blur(4px); border-top: 1px solid rgb(55 65 81 / 0.3); }
 .md-header__topic:first-child, .md-content .md-typeset h1 { font-family: "Climate Crisis", sans-serif; font-variation-settings: "YEAR" 1979; font-weight: 400; letter-spacing: 0.02em; }
 .md-content .md-typeset h1 { color: #ffffff; font-size: 1.9em; }
